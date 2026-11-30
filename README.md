@@ -18,8 +18,8 @@ Electric vehicle dealer website with a database-driven catalog, brand pages, mod
 - 🖥️ Admin panel screenshots: [NextGenEVMotors-Dashboard.pdf](https://github.com/ShaikRahamathullah/MyPortfolio/blob/main/NextGenEVMotors-Dashboard.pdf)
 
 ### 3. Light of Healing Herbals
-Herbal products website with an admin dashboard.
-- 🌐 Live site: https://lohherbals.com/
+Full e-commerce website for an Ayurvedic and herbal products brand. Customers can browse a product catalog with category filters (Hair Care, Bath Care, Baby Care, Wellness, Herbal Oils, Herbal Powders, Combo Offers and more), search, wishlist, shopping cart, customer login, discount badges, ratings and reviews, and "Coming Soon" product status. Checkout is integrated with the *Razorpay payment gateway*. The site also has a blog, FAQ, and WhatsApp and call buttons. The admin dashboard manages products, orders, customers, coupons and blog posts.
+- 🌐 Live site: https://lohherbals.com/shop
 - 🖥️ Admin panel screenshots: [LOHH-Dashboard.pdf](https://github.com/ShaikRahamathullah/MyPortfolio/blob/main/LOHH-Dashboard.pdf)
 
 ### 4. SRH Land Space
