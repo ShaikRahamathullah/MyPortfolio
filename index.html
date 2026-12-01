@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaik Rahamathullah | Web Developer Portfolio</title>
+<meta name="description" content="Portfolio of Shaik Rahamathullah, founder of AHM Global Solutions, Hyderabad. Client websites and web applications with admin dashboards.">
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1b2433;
+    --muted: #5b667a;
+    --accent: #1f5eff;
+    --accent-dark: #1647c4;
+    --border: #e1e6ef;
+    --chip: #eaf0ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1420;
+      --card: #171e2e;
+      --text: #e8ecf5;
+      --muted: #9aa6bd;
+      --accent: #6b94ff;
+      --accent-dark: #8fb0ff;
+      --border: #263049;
+      --chip: #1f2a45;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 32px; }
+  header h1 { margin: 0 0 6px; font-size: 2rem; line-height: 1.2; }
+  header .role { margin: 0 0 14px; color: var(--accent); font-weight: 600; }
+  header p { margin: 0 0 10px; max-width: 700px; color: var(--muted); }
+  .contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .contact a {
+    text-decoration: none; color: var(--text); background: var(--card);
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: .92rem;
+  }
+  .contact a:hover { border-color: var(--accent); }
+  h2 { font-size: 1.3rem; margin: 36px 0 16px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; display: flex; flex-direction: column;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 1.1rem; }
+  .card .tag { margin: 0 0 12px; font-size: .85rem; color: var(--muted); }
+  .card p { margin: 0 0 14px; font-size: .95rem; }
+  .card ul { margin: 0 0 16px; padding-left: 18px; font-size: .92rem; color: var(--muted); }
+  .card ul li { margin-bottom: 3px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .chips span { background: var(--chip); color: var(--accent-dark); font-size: .78rem; padding: 3px 10px; border-radius: 999px; }
+  .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-size: .9rem; font-weight: 600;
+    padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent);
+    cursor: pointer; font-family: inherit;
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn.secondary { color: var(--accent); background: transparent; }
+  .btn.secondary:hover { background: var(--chip); }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills span {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 8px; font-size: .9rem;
+  }
+  .note {
+    margin-top: 36px; padding: 16px 18px; background: var(--card);
+    border: 1px dashed var(--border); border-radius: 10px; font-size: .9rem; color: var(--muted);
+  }
+  footer { padding: 28px 0 48px; text-align: center; color: var(--muted); font-size: .85rem; }
+
+  /* Screenshot lightbox */
+  .lb {
+    position: fixed; inset: 0; background: rgba(8, 12, 22, .92); display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    z-index: 50; padding: 16px;
+  }
+  .lb.open { display: flex; }
+  .lb img { max-width: 96vw; max-height: 78vh; border-radius: 8px; background: #fff; }
+  .lb .cap { color: #e8ecf5; margin-top: 12px; font-size: .95rem; text-align: center; max-width: 90vw; }
+  .lb .count { color: #9aa6bd; font-size: .82rem; margin-top: 4px; }
+  .lb button {
+    position: absolute; background: rgba(255,255,255,.14); color: #fff; border: 0;
+    font-size: 1.6rem; width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  }
+  .lb button:hover { background: rgba(255,255,255,.28); }
+  .lb .close { top: 16px; right: 16px; }
+  .lb .prev { left: 14px; top: 50%; transform: translateY(-50%); }
+  .lb .next { right: 14px; top: 50%; transform: translateY(-50%); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Shaik Rahamathullah</h1>
+    <p class="role">Web Developer &middot; Founder, AHM Global Solutions &middot; Hyderabad</p>
+    <p>
+      I build business websites and web applications with admin dashboards for clients.
+      Below are my client projects. Each has a link to the working site (where public) and
+      screenshots of its admin panel.
+    </p>
+    <div class="contact">
+      <a href="tel:+917416023100">&#128222; 7416023100</a>
+      <!-- Add your own links here, for example:
+      <a href="mailto:you@example.com">&#9993; you@example.com</a>
+      <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+      -->
+    </div>
+  </header>
+
+  <main>
+    <h2>Projects</h2>
+    <div class="grid">
+
+      <article class="card" data-project="gastech">
+        <h3>Gastech Service Support &amp; Ticketing System</h3>
+        <p class="tag">Medical equipment service management &middot; Full-stack web app (demo build with sample data)</p>
+        <p>A service management platform where hospitals raise equipment tickets, field engineers resolve them, and admins track everything.</p>
+        <ul>
+          <li>Role-based portals for Hospital Customers, Field Engineers and Admins</li>
+          <li>JWT authentication and audit logging</li>
+          <li>QR-coded equipment ticket intake</li>
+          <li>SLA and priority tracking, file attachments</li>
+          <li>Automated SMTP email alerts and CSV reporting</li>
+        </ul>
+        <div class="chips"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS</span><span>Prisma ORM</span><span>MySQL</span></div>
+        <div class="actions">
+          <!-- Add the live site link here when ready:
+          <a class="btn primary" href="https://YOUR-GASTECH-URL" target="_blank" rel="noopener">Live site</a> -->
+          <!-- Add a PDF link here if you make one:
+          <a class="btn secondary" href="Gastech-Dashboard.pdf" target="_blank" rel="noopener">Admin panel (PDF)</a> -->
+        </div>
+      </article>
+
+      <article class="card" data-project="lohh">
+        <h3>Light of Healing Herbals</h3>
+        <p class="tag">E-commerce &middot; Herbal &amp; Ayurvedic products</p>
+        <p>A full online store with product catalog, customer accounts and secure online payments.</p>
+        <ul>
+          <li>Category filters, search, wishlist and cart</li>
+          <li>Razorpay payment gateway integration</li>
+          <li>Discount badges, ratings, blog and FAQ</li>
+          <li>Admin: products, orders, customers, coupons, blog posts</li>
+        </ul>
+        <div class="chips"><span>Node.js</span><span>Razorpay</span><span>E-commerce</span><span>Admin dashboard</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://lohherbals.com/shop" target="_blank" rel="noopener">Live site</a>
+          <a class="btn secondary" href="LOHH-Dashboard.pdf" target="_blank" rel="noopener">Admin panel (PDF)</a>
+        </div>
+      </article>
+
+      <article class="card" data-project="nextgen">
+        <h3>NextGen &amp; Gen-Z Motors</h3>
+        <p class="tag">Electric vehicle dealership &middot; Hyderabad</p>
+        <p>Website for an authorized Zelio and Komaki EV distributor with a database-driven vehicle catalog.</p>
+        <ul>
+          <li>Brand pages, categories and offer prices</li>
+          <li>Model comparison table and downloadable catalogs</li>
+          <li>WhatsApp and call buttons, finance partners section</li>
+          <li>Admin: manage vehicles, prices and content</li>
+        </ul>
+        <div class="chips"><span>PHP</span><span>MySQL</span><span>Dynamic catalog</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://nextgenevmotors.com/" target="_blank" rel="noopener">Live site</a>
+          <a class="btn secondary" href="NextGenEVMotors-Dashboard.pdf" target="_blank" rel="noopener">Admin panel (PDF)</a>
+        </div>
+      </article>
+
+      <article class="card" data-project="simmt">
+        <h3>SIMMT &mdash; Scholars Institute</h3>
+        <p class="tag">Education &middot; Paramedical &amp; Management diplomas</p>
+        <p>Institute website listing 30+ diploma courses, with an online portal to verify student certificates.</p>
+        <ul>
+          <li>Paramedical and management course pages</li>
+          <li>Student certificate verification for employers</li>
+          <li>Gallery, contact page and legal pages</li>
+          <li>Admin panel to manage site content and records</li>
+        </ul>
+        <div class="chips"><span>PHP</span><span>MySQL</span><span>Verification portal</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://simmt.in/home.php" target="_blank" rel="noopener">Live site</a>
+          <a class="btn secondary" href="SIMMT-Dashboard.pdf" target="_blank" rel="noopener">Admin panel (PDF)</a>
+        </div>
+      </article>
+
+      <article class="card" data-project="srh">
+        <h3>SRH Land Space Pvt. Ltd.</h3>
+        <p class="tag">Construction &amp; real estate</p>
+        <p>Corporate website for a construction and real estate company with a projects showcase.</p>
+        <ul>
+          <li>House, apartment, layout and commercial services</li>
+          <li>Projects across Hyderabad, Nellore, Bangalore and Tirupati</li>
+          <li>Layouts and plots, careers and contact pages</li>
+          <li>Referral program section</li>
+        </ul>
+        <div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+        <div class="actions">
+          <a class="btn primary" href="https://srhgroups.com/home.html" target="_blank" rel="noopener">Live site</a>
+        </div>
+      </article>
+
+    </div>
+
+    <h2>Skills</h2>
+    <div class="skills">
+      <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Prisma ORM</span>
+      <span>Node.js</span><span>PHP</span><span>MySQL</span><span>Java / JSP</span>
+      <span>HTML5 &amp; CSS3</span><span>JavaScript</span><span>AngularJS</span><span>WordPress</span>
+      <span>Admin dashboards</span><span>JWT authentication</span><span>Payment gateway integration</span><span>Hostinger deployment</span>
+    </div>
+
+    <div class="note">
+      Client source code is private. Admin panel screenshots are shared with client permission.
+    </div>
+  </main>
+
+  <footer>
+    &copy; Shaik Rahamathullah &middot; AHM Global Solutions, Hyderabad
+  </footer>
+
+</div>
+
+<!-- Screenshot viewer -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="next" id="lbNext" aria-label="Next">&#8250;</button>
+  <div class="cap" id="lbCap"></div>
+  <div class="count" id="lbCount"></div>
+</div>
+
+<script>
+/*
+  ADD YOUR SCREENSHOTS HERE
+  1. Put the image files in an "images" folder in the repo (no spaces in file names).
+  2. List them below for each project. A "View screenshots" button appears automatically
+     on a card as soon as its list has at least one image.
+*/
+var galleries = {
+  gastech: [
+    { src: "images/1-AdminLoginPage.jpg", caption: "Admin portal: login" },
+    { src: "images/2-AdminDashboard-1.jpg", caption: "Admin portal: dashboard overview" },
+    { src: "images/3-AdminDashboard-2.jpg", caption: "Admin portal: dashboard overview (continued)" },
+    { src: "images/4-ManageTickets-1.jpg", caption: "Admin portal: manage tickets" },
+    { src: "images/5-ManageTickets-2.jpg", caption: "Admin portal: manage tickets (details)" },
+    { src: "images/6-Equipment-QR-1.jpg", caption: "Admin portal: equipment with QR codes" },
+    { src: "images/7-Equipment-QR-2.jpg", caption: "Admin portal: equipment QR code (details)" },
+    { src: "images/8-HospitalBranches.jpg", caption: "Admin portal: hospital branches" },
+    { src: "images/9-ServiceCategories.jpg", caption: "Admin portal: service categories" },
+    { src: "images/10-AvailableEngineers.jpg", caption: "Admin portal: available engineers" },
+    { src: "images/11-HospitalLoginPage.jpg", caption: "Hospital portal: login" },
+    { src: "images/12-HospitalDashboard-1.jpg", caption: "Hospital portal: dashboard" },
+    { src: "images/12-HospitalDashboard-2.jpg", caption: "Hospital portal: dashboard (continued)" },
+    { src: "images/13-ViewTIcket-1.jpg", caption: "Hospital portal: view ticket" },
+    { src: "images/14-ViewTIcket-2.jpg", caption: "Hospital portal: view ticket (details)" },
+    { src: "images/15-RaiseTicket-1.jpg", caption: "Hospital portal: raise a ticket" },
+    { src: "images/16-RaiseTicket-2.jpg", caption: "Hospital portal: raise a ticket (details)" },
+    { src: "images/17-EngineerLoginPage.jpg", caption: "Engineer portal: login" },
+    { src: "images/18-EngineerDashboard-1.jpg", caption: "Engineer portal: dashboard" },
+    { src: "images/19-EngineerDashboard-2.jpg", caption: "Engineer portal: dashboard (continued)" },
+    { src: "images/20-EngViewTicket.jpg", caption: "Engineer portal: view ticket" },
+    { src: "images/21-EngRaiseTicket-1.jpg", caption: "Engineer portal: raise a ticket" },
+    { src: "images/22-EngRaiseTicket-2.jpg", caption: "Engineer portal: raise a ticket (details)" }
+  ],
+  lohh: [
+    // { src: "images/lohh-1.jpg", caption: "Admin dashboard: orders" },
+  ],
+  nextgen: [
+    // { src: "images/nextgen-1.jpg", caption: "Admin dashboard: vehicles" },
+  ],
+  simmt: [
+    // { src: "images/simmt-1.jpg", caption: "Admin dashboard: students" },
+  ]
+};
+
+(function () {
+  var lb = document.getElementById("lb");
+  var img = document.getElementById("lbImg");
+  var cap = document.getElementById("lbCap");
+  var count = document.getElementById("lbCount");
+  var list = [], idx = 0;
+
+  function show() {
+    var item = list[idx];
+    img.src = item.src;
+    img.alt = item.caption || "Admin panel screenshot";
+    cap.textContent = item.caption || "";
+    count.textContent = (idx + 1) + " / " + list.length;
+  }
+  function open(key) {
+    list = galleries[key]; idx = 0; show(); lb.classList.add("open");
+  }
+  function close() { lb.classList.remove("open"); img.src = ""; }
+  function step(n) { idx = (idx + n + list.length) % list.length; show(); }
+
+  document.getElementById("lbClose").onclick = close;
+  document.getElementById("lbPrev").onclick = function () { step(-1); };
+  document.getElementById("lbNext").onclick = function () { step(1); };
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+
+  Object.keys(galleries).forEach(function (key) {
+    if (!galleries[key].length) return;
+    var card = document.querySelector('[data-project="' + key + '"] .actions');
+    if (!card) return;
+    var b = document.createElement("button");
+    b.className = "btn secondary";
+    b.type = "button";
+    b.textContent = "View screenshots (" + galleries[key].length + ")";
+    b.onclick = function () { open(key); };
+    card.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
